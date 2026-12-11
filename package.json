@@ -1,0 +1,13 @@
+{
+  "name": "stumble-arena-3d",
+  "version": "7.0.0",
+  "description": "Stumble Arena 3D v7.0 - Ate 33 Jogadores na Sala, Torneio de 5 Fases e 9 Mapas",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "socket.io": "^4.7.5"
+  }
+}

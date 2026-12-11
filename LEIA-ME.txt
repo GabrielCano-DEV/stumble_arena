@@ -1,0 +1,9 @@
+STUMBLE ARENA 3D v7.0 (ATÉ 33 JOGADORES NA SALA!)
+=================================================
+1. Extraia esta pasta (stumble-arena).
+2. Abra a pasta 'stumble-arena' no VS Code (Arquivo -> Abrir Pasta).
+3. No terminal do VS Code, rode:
+   taskkill /F /IM node.exe
+   npm install
+   npm start
+4. Abra no navegador: http://localhost:3001 (aperte Ctrl + F5).

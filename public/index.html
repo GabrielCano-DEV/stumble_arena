@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stumble Arena 3D • Sala Aula Edition (33 Jogadores)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- TELA INICIAL -->
+  <div id="screenHome" class="overlay">
+    <div class="card">
+      <div class="logo-badge">ATÉ 33 JOGADORES • 5 FASES • v7.0</div>
+      <h1 class="game-title">STUMBLE ARENA</h1>
+      <p class="subtitle">Suporte para 33 alunos na mesma sala, torneio de até 5 fases e 9 mapas gigantes!</p>
+
+      <input id="playerName" type="text" maxlength="14" placeholder="Seu apelido..." autocomplete="off">
+
+      <button id="btnCreate" class="btn-primary">Criar Nova Sala (33 Vagas)</button>
+
+      <div class="join-row">
+        <input id="roomCodeInput" type="text" maxlength="4" placeholder="CÓDIGO" autocomplete="off">
+        <button id="btnJoin" class="btn-secondary">Entrar</button>
+      </div>
+
+      <div id="homeError" class="error-msg"></div>
+    </div>
+  </div>
+
+  <!-- LOBBY / SALA DE ESPERA -->
+  <div id="screenLobby" class="overlay hidden">
+    <div class="card card-wide">
+      <div class="lobby-top">
+        <h2 class="lobby-title">Sala de Espera do Torneio (Até 33 Jogadores)</h2>
+        <div class="code-box">CÓDIGO: <span id="displayCode">----</span></div>
+      </div>
+
+      <div class="section-title">1. Escolha seu Personagem (9 Personagens • 18 Poderes Únicos)</div>
+      <div class="skin-grid" id="skinGrid">
+        <div class="skin-card selected" data-skin="cap">
+          <div class="skin-preview skin-cap">🧢</div>
+          <strong>Stumble Guy</strong>
+          <small class="power-tag">[E] ⚡ Turbo Sprint</small>
+          <small class="power-tag tag-p2">[Q] 🦘 Super Salto</small>
+        </div>
+        <div class="skin-card" data-skin="cat">
+          <div class="skin-preview skin-cat">🎧</div>
+          <strong>DJ Gatinha</strong>
+          <small class="power-tag">[E] 🔊 Onda Sonora</small>
+          <small class="power-tag tag-p2">[Q] 🪶 Planador Felino</small>
+        </div>
+        <div class="skin-card" data-skin="king">
+          <div class="skin-preview skin-king">👑</div>
+          <strong>Rei Ouro</strong>
+          <small class="power-tag">[E] 🛡️ Escudo Real</small>
+          <small class="power-tag tag-p2">[Q] 💥 Terremoto</small>
+        </div>
+        <div class="skin-card" data-skin="pirate">
+          <div class="skin-preview skin-pirate">☠️</div>
+          <strong>Pirata</strong>
+          <small class="power-tag">[E] 🪝 Gancho Troca</small>
+          <small class="power-tag tag-p2">[Q] 💣 Bomba Fumaça</small>
+        </div>
+        <div class="skin-card" data-skin="ninja">
+          <div class="skin-preview skin-ninja">🥷</div>
+          <strong>Ninja Sombra</strong>
+          <small class="power-tag">[E] 💨 Teleporte</small>
+          <small class="power-tag tag-p2">[Q] 👻 Passo Fantasma</small>
+        </div>
+        <div class="skin-card" data-skin="robot">
+          <div class="skin-preview skin-robot">🤖</div>
+          <strong>Robô Cyber</strong>
+          <small class="power-tag">[E] 🚀 Jetpack Voo</small>
+          <small class="power-tag tag-p2">[Q] ⚡ Pulso PEM</small>
+        </div>
+        <div class="skin-card" data-skin="mage">
+          <div class="skin-preview skin-mage">🧙‍♂️</div>
+          <strong>Mago Arcano</strong>
+          <small class="power-tag">[E] ❄️ Piso de Gelo</small>
+          <small class="power-tag tag-p2">[Q] ☄️ Meteoro</small>
+        </div>
+        <div class="skin-card" data-skin="alien">
+          <div class="skin-preview skin-alien">👽</div>
+          <strong>Alien Cósmico</strong>
+          <small class="power-tag">[E] 🛸 Antigravidade</small>
+          <small class="power-tag tag-p2">[Q] 🌀 Fenda 9m</small>
+        </div>
+        <div class="skin-card" data-skin="dino">
+          <div class="skin-preview skin-dino">🦖</div>
+          <strong>Dino Rex</strong>
+          <small class="power-tag">[E] 🦖 Rugido Confusão</small>
+          <small class="power-tag tag-p2">[Q] 🦕 Gigante T-Rex</small>
+        </div>
+      </div>
+
+      <!-- CONTROLE DE MAPAS PELO CRIADOR DA SALA -->
+      <div class="host-map-panel">
+        <div class="host-map-header">
+          <span class="section-title">2. Modo de Mapas (<span id="mapModeLabel">🎲 Roleta Sorteada</span>)</span>
+          <div id="hostModeButtons" class="mode-toggle-group">
+            <button id="btnModeRandom" class="btn-mini active" type="button">🎲 Sorteio (Roleta)</button>
+            <button id="btnModeManual" class="btn-mini" type="button">🎯 Escolher Mapas</button>
+          </div>
+        </div>
+
+        <div id="randomHintBox" class="tourney-info-box">
+          <strong>🏆 Torneio Dinâmico (Até 5 Fases):</strong> O número de fases ajusta automaticamente conforme o total de jogadores (19 a 33 jogadores = 5 fases eliminatórias!).
+        </div>
+
+        <div id="manualMapBox" class="manual-map-grid hidden">
+          <div class="round-select-item">
+            <label>Fase 1:</label>
+            <select id="selMapR1" class="map-select">
+              <option value="blockdash">🧱 Block Dash Neon</option>
+              <option value="superslide">💦 Super Slide Aquático</option>
+              <option value="laser">🔴 Laser Tracer Arena</option>
+              <option value="cyberjump">🏙️ Cyber Jump Tower</option>
+              <option value="honey">🍯 Colmeia Maluca</option>
+              <option value="jungle">🌴 Jungle Roll</option>
+              <option value="spin">🎡 Spin Go Round</option>
+              <option value="floorflip">⚖️ Floor Flip</option>
+              <option value="lava">🌋 Vulcão Extremo</option>
+            </select>
+          </div>
+          <div class="round-select-item">
+            <label>Fase 2:</label>
+            <select id="selMapR2" class="map-select">
+              <option value="superslide">💦 Super Slide Aquático</option>
+              <option value="laser">🔴 Laser Tracer Arena</option>
+              <option value="blockdash">🧱 Block Dash Neon</option>
+              <option value="cyberjump">🏙️ Cyber Jump Tower</option>
+              <option value="honey">🍯 Colmeia Maluca</option>
+              <option value="jungle">🌴 Jungle Roll</option>
+              <option value="spin">🎡 Spin Go Round</option>
+              <option value="floorflip">⚖️ Floor Flip</option>
+              <option value="lava">🌋 Vulcão Extremo</option>
+            </select>
+          </div>
+          <div class="round-select-item">
+            <label>Fase 3:</label>
+            <select id="selMapR3" class="map-select">
+              <option value="laser">🔴 Laser Tracer Arena</option>
+              <option value="cyberjump">🏙️ Cyber Jump Tower</option>
+              <option value="honey">🍯 Colmeia Maluca</option>
+              <option value="blockdash">🧱 Block Dash Neon</option>
+              <option value="superslide">💦 Super Slide Aquático</option>
+              <option value="jungle">🌴 Jungle Roll</option>
+              <option value="spin">🎡 Spin Go Round</option>
+              <option value="floorflip">⚖️ Floor Flip</option>
+              <option value="lava">🌋 Vulcão Extremo</option>
+            </select>
+          </div>
+          <div class="round-select-item">
+            <label>Fase 4:</label>
+            <select id="selMapR4" class="map-select">
+              <option value="cyberjump">🏙️ Cyber Jump Tower</option>
+              <option value="honey">🍯 Colmeia Maluca</option>
+              <option value="blockdash">🧱 Block Dash Neon</option>
+              <option value="laser">🔴 Laser Tracer Arena</option>
+              <option value="superslide">💦 Super Slide Aquático</option>
+              <option value="jungle">🌴 Jungle Roll</option>
+              <option value="spin">🎡 Spin Go Round</option>
+              <option value="floorflip">⚖️ Floor Flip</option>
+              <option value="lava">🌋 Vulcão Extremo</option>
+            </select>
+          </div>
+          <div class="round-select-item">
+            <label>Fase 5 (Final):</label>
+            <select id="selMapR5" class="map-select">
+              <option value="honey">🍯 Colmeia Maluca</option>
+              <option value="blockdash">🧱 Block Dash Neon</option>
+              <option value="laser">🔴 Laser Tracer Arena</option>
+              <option value="cyberjump">🏙️ Cyber Jump Tower</option>
+              <option value="superslide">💦 Super Slide Aquático</option>
+              <option value="jungle">🌴 Jungle Roll</option>
+              <option value="spin">🎡 Spin Go Round</option>
+              <option value="floorflip">⚖️ Floor Flip</option>
+              <option value="lava">🌋 Vulcão Extremo</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-title">Jogadores na Sala (<span id="playerCount">1</span>/33)</div>
+      <div id="playersList" class="players-list"></div>
+
+      <div id="lobbyError" class="error-msg"></div>
+      <button id="btnStart" class="btn-start">Iniciar Torneio (Mín. 2 Jogadores)</button>
+    </div>
+  </div>
+
+  <!-- ROLETA DE SORTEIO DE MAPA -->
+  <div id="screenRoulette" class="overlay hidden">
+    <div class="card card-wide roulette-card">
+      <div class="logo-badge" id="rouletteRoundBadge">FASE 1 DE 5</div>
+      <h2 class="game-title">SORTEANDO MAPA...</h2>
+      <div id="rouletteSlot" class="roulette-slot">🧱 Block Dash Neon</div>
+      <div id="rouletteRule" class="roulette-rule">Classificam-se os 18 melhores!</div>
+    </div>
+  </div>
+
+  <!-- RESUMO DA RODADA -->
+  <div id="screenRoundSummary" class="overlay hidden">
+    <div class="card card-wide">
+      <h2 class="game-title" id="summaryTitle">FIM DA FASE 1!</h2>
+      <div class="summary-cols">
+        <div class="summary-box box-qual">
+          <h3>✅ CLASSIFICADOS</h3>
+          <div id="qualList"></div>
+        </div>
+        <div class="summary-box box-elim">
+          <h3>❌ ELIMINADOS</h3>
+          <div id="elimList"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HUD DURANTE A PARTIDA -->
+  <div id="hud" class="hidden">
+    <div class="hud-top">
+      <div class="hud-pill hud-round" id="hudRound">Fase 1/5</div>
+      <div class="hud-pill">Mapa: <strong id="hudMapName">Block Dash</strong></div>
+      <div class="hud-pill"><strong id="hudProgress">Vivos: 2/2</strong></div>
+      <div class="hud-pill"><strong id="hudTimer">0.0s</strong></div>
+    </div>
+
+    <div id="spectatorBanner" class="spectator-banner hidden">👀 MODO ESPECTADOR — Você foi eliminado nesta fase!</div>
+    <div id="centerBanner" class="center-banner"></div>
+
+    <div class="hud-bottom">
+      <div class="powers-row">
+        <div class="power-box">
+          <span class="power-key" id="hudP1Name">[E] ⚡ TURBO</span>
+          <div class="power-bar"><div id="p1Fill" class="power-fill"></div></div>
+          <span id="p1Status">OK</span>
+        </div>
+        <div class="power-box power-box-2">
+          <span class="power-key key-2" id="hudP2Name">[Q] 🦘 SALTO</span>
+          <div class="power-bar"><div id="p2Fill" class="power-fill fill-2"></div></div>
+          <span id="p2Status">OK</span>
+        </div>
+      </div>
+      <div class="controls-bar">
+        <b>Câmera:</b> Arraste o mouse (ou Z / C) • <b>WASD:</b> Mover • <b>Espaço:</b> Pular / 2x: Barrigada • <b>[E] e [Q]:</b> Seus 2 Poderes
+      </div>
+    </div>
+  </div>
+
+  <!-- CAMPEÃO DO TORNEIO -->
+  <div id="screenEnd" class="overlay hidden">
+    <div class="card">
+      <div class="logo-badge">🏆 GRANDE CAMPEÃO 🏆</div>
+      <h2 class="game-title" id="championName">JOGADOR</h2>
+      <p class="subtitle">Venceu todas as fases do torneio!</p>
+      <button id="btnBackLobby" class="btn-primary">Voltar para o Lobby</button>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script type="importmap">
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+  </script>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
